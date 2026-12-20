@@ -39,10 +39,10 @@ dokumentów epub.
 Summary:	Header files for libgepub library
 Summary(pl.UTF-8):	Pliki nagłówkowe biblioteki libgepub
 Group:		Development/Libraries
-Requires:	%{name} = %{version}-%{release}
-Requires:	glib2-devel >= 2.0
-Requires:	libarchive-devel
-Requires:	libxml2-devel >= 2.0
+Requires:	%{name}%{?_isa} = %{version}-%{release}
+Requires:	glib2-devel%{?_isa} >= 2.0
+Requires:	libarchive-devel%{?_isa}
+Requires:	libxml2-devel%{?_isa} >= 2.0
 
 %description devel
 Header files for libgepub library.
@@ -54,7 +54,7 @@ Pliki nagłówkowe biblioteki libgepub.
 Summary:	Static libgepub library
 Summary(pl.UTF-8):	Statyczna biblioteka libgepub
 Group:		Development/Libraries
-Requires:	%{name}-devel = %{version}-%{release}
+Requires:	%{name}-devel%{?_isa} = %{version}-%{release}
 
 %description static
 Static libgepub library.
@@ -67,7 +67,8 @@ Statyczna biblioteka libgepub.
 %patch -P0 -p1
 
 %build
-%meson
+%meson \
+	%{!?with_static_libs:--default-library=shared}
 
 %meson_build
 
@@ -85,17 +86,19 @@ rm -rf $RPM_BUILD_ROOT
 %files
 %defattr(644,root,root,755)
 %doc AUTHORS MAINTAINERS NEWS README TODO
-%attr(755,root,root) %{_libdir}/libgepub-0.6.so.*.*.*
-%attr(755,root,root) %ghost %{_libdir}/libgepub-0.6.so.0
+%{_libdir}/libgepub-0.6.so.*.*.*
+%ghost %{_libdir}/libgepub-0.6.so.0
 %{_libdir}/girepository-1.0/Gepub-0.6.typelib
 
 %files devel
 %defattr(644,root,root,755)
-%attr(755,root,root) %{_libdir}/libgepub-0.6.so
+%{_libdir}/libgepub-0.6.so
 %{_includedir}/libgepub-0.6
 %{_pkgconfigdir}/libgepub-0.6.pc
 %{_datadir}/gir-1.0/Gepub-0.6.gir
 
+%if %{with static_libs}
 %files static
 %defattr(644,root,root,755)
 %{_libdir}/libgepub-0.6.a
+%endif
