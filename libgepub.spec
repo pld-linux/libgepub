@@ -5,21 +5,21 @@
 Summary:	Library for epub documents
 Summary(pl.UTF-8):	Biblioteka do obsługi dokumentów epub
 Name:		libgepub
-Version:	0.7.1
+Version:	0.7.3
 Release:	1
 License:	LGPL v2.1+
 Group:		X11/Libraries
 Source0:	https://download.gnome.org/sources/libgepub/0.7/%{name}-%{version}.tar.xz
-# Source0-md5:	24fdda446dc6991e969c5bc46f965dcc
+# Source0-md5:	3adf97e784af141af24ff967e6dd068e
 Patch0:		%{name}-gir.patch
 URL:		https://gitlab.gnome.org/GNOME/libgepub
 BuildRequires:	glib2-devel >= 2.0
 BuildRequires:	gobject-introspection-devel >= 1.30.0
-BuildRequires:	gtk-webkit4.1-devel
+BuildRequires:	gtk-webkit4.1-devel >= 2.36
 BuildRequires:	libarchive-devel
 BuildRequires:	libsoup3-devel >= 3.0
 BuildRequires:	libxml2-devel >= 2.0
-BuildRequires:	meson >= 0.46.0
+BuildRequires:	meson >= 0.50.0
 BuildRequires:	ninja >= 1.5
 BuildRequires:	pkgconfig
 BuildRequires:	rpmbuild(macros) >= 2.042
